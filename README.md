@@ -1,6 +1,6 @@
 # 4th-Order Delta-Sigma Modulator ADC
 
-This project documents the behavioral design of a 4th-order low-pass delta-sigma modulator ADC. The design uses a CIFB loop architecture and compares modulator order, oversampling ratio, NTF optimization, and internal state swing using MATLAB and Simulink results recorded in the report.
+This project documents the behavioral design of a 4th-order low-pass delta-sigma modulator ADC. The design uses a CIFB loop architecture and compares modulator order, oversampling ratio, NTF optimization, and internal state swing using MATLAB scripts and a Simulink model.
 
 ## Overview
 
@@ -8,7 +8,7 @@ Delta-sigma ADCs use oversampling and noise shaping to push quantization noise o
 
 ## Implementation / Design
 
-The report describes a 4th-order cascade-of-integrators feedback (CIFB) architecture with a 1-bit quantizer. MATLAB/DELSIG was used to sweep order, OSR, and NTF optimization mode before selecting the final loop.
+The design is a 4th-order cascade-of-integrators feedback (CIFB) architecture with a 1-bit quantizer. MATLAB/DELSIG scripts in `scripts/` sweep order, OSR, and NTF optimization mode before selecting the final loop.
 
 The selected design uses:
 
@@ -33,6 +33,18 @@ CIFB was chosen over an equivalent CIFF realization because the reported interna
 
 The final design was validated in both MATLAB and Simulink. The MATLAB sweep found the best operating point at 0.6 FS with an SQNR of 98.46 dB. The independent Simulink implementation reported 98.43 dB SQNR at the same operating point.
 
+SQNR sweep:
+
+![CIFB SQNR sweep](results/figures/cifb_sqnr.png)
+
+State swing:
+
+![CIFB state swing](results/figures/cifb_amp_swing.png)
+
+Simulink model:
+
+![Simulink CIFB model](results/figures/simulink_cifb.png)
+
 The report also documents:
 
 - comparison of OSR = 64 and OSR = 128 candidates
@@ -41,13 +53,19 @@ The report also documents:
 - output spectrum showing low-pass noise shaping
 - single-bit and multi-bit quantizer comparison for the selected loop
 
-No MATLAB `.m` files or Simulink `.slx` model files are committed in this repository; the design details and figures are contained in `report_dsm.pdf`.
-
 ## Repository Structure
 
 ```text
 .
-`-- report_dsm.pdf   Final report with architecture selection, equations, plots, and validation results
+|-- delsig/                         DELSIG toolbox files used by the MATLAB scripts
+|-- results/
+|   |-- figures/                    SQNR, state swing, and Simulink result figures
+|   `-- tables/                     Saved MATLAB result data
+|-- scripts/                        MATLAB scripts for architecture sweep and validation
+|-- dsm4_cifb_osr64.slx             Final Simulink model
+|-- dsm4_cifb_osr64_before_cleanup.slx
+|-- IitAdc.prj                      MATLAB project file
+`-- report_dsm.pdf                  Final report with equations, plots, and validation results
 ```
 
 ## Author
