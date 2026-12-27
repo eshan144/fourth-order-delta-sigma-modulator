@@ -1,5 +1,7 @@
 # 4th-Order Delta-Sigma Modulator ADC
 
+[Project report (PDF)](report_dsm.pdf) · [Scripts](scripts/) · [Results](results/)
+
 This project documents the behavioral design of a 4th-order low-pass delta-sigma modulator ADC. The design uses a CIFB loop architecture and compares modulator order, oversampling ratio, NTF optimization, and internal state swing using MATLAB scripts and a Simulink model.
 
 ## Overview
